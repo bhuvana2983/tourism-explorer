@@ -1,0 +1,13 @@
+body { font-family: Arial, sans-serif; margin: 20px; background-color: #f5f5f5; }
+h1 { text-align: center; color: #004d40; }
+.blog-list { max-width: 800px; margin: 0 auto; }
+.blog-item { background: white; margin: 10px 0; padding: 15px; border-radius: 10px; box-shadow: 0 0 10px #ccc; }
+.blog-item h2 { color: #00796b; margin-bottom: 5px; }
+.blog-item p { color: #333; }
+.blog-item a { color: #004d40; text-decoration: none; }
+.blog-item a:hover { text-decoration: underline; }
+.blog-content { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #ccc; }
+.blog-content h1 { color: #00796b; margin-bottom: 15px; }
+.blog-content p { color: #333; line-height: 1.6; }
+.blog-content a { color: #004d40; text-decoration: none; }
+.blog-content a:hover { text-decoration: underline; }

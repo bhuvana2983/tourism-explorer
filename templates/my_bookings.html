@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #2d3748;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: #4a5568;
+      margin: 40px 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #667eea;
+    }
+
+    h2:first-of-type {
+      margin-top: 20px;
+    }
+
+    .bookings-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .bookings-table thead {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .bookings-table th {
+      padding: 16px;
+      text-align: left;
+      font-weight: 600;
+      color: white;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .bookings-table td {
+      padding: 16px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #4a5568;
+    }
+
+    .bookings-table tbody tr {
+      transition: background-color 0.2s;
+    }
+
+    .bookings-table tbody tr:hover {
+      background-color: #f7fafc;
+    }
+
+    .bookings-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .update-btn, .delete-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-right: 8px;
+    }
+
+    .update-btn {
+      background-color: #4299e1;
+      color: white;
+    }
+
+    .update-btn:hover {
+      background-color: #3182ce;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+    }
+
+    .delete-btn {
+      background-color: #f56565;
+      color: white;
+    }
+
+    .delete-btn:hover {
+      background-color: #e53e3e;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(245, 101, 101, 0.3);
+    }
+
+    .no-bookings {
+      text-align: center;
+      padding: 40px;
+      color: #718096;
+      font-size: 1.1rem;
+      background: #f7fafc;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    .back-btn {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .back-btn a {
+      display: inline-block;
+      padding: 12px 32px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .back-btn a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+      }
+
+      .bookings-table {
+        font-size: 0.85rem;
+      }
+
+      .bookings-table th,
+      .bookings-table td {
+        padding: 10px;
+      }
+
+      .update-btn, .delete-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+        margin-bottom: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧳 My Bookings</h1>
+
+    <!-- TRANSPORT BOOKINGS -->
+    <h2>🚆 Transport Bookings</h2>
+    {% if transport_bookings %}
+      <table class="bookings-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Origin</th>
+            <th>Destination</th>
+            <th>Transport</th>
+            <th>Departure</th>
+            <th>Return</th>
+            <th>Travellers</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for booking in transport_bookings %}
+          <tr>
+            <td>{{ booking.transport_id }}</td>
+            <td>{{ booking.origin }}</td>
+            <td>{{ booking.destination }}</td>
+            <td>{{ booking.transport_type }}</td>
+            <td>{{ booking.departure_date }}</td>
+            <td>{{ booking.return_date }}</td>
+            <td>{{ booking.travellers }}</td>
+            <td>
+              <form action="{{ url_for('update_trip', plan_id=booking.transport_id) }}" method="GET" style="display:inline;">
+                <button type="submit" class="update-btn">✏️ Update</button>
+              </form>
+              <form action="{{ url_for('delete_trip', plan_id=booking.transport_id) }}" method="GET" style="display:inline;">
+                <button type="submit" class="delete-btn" onclick="return confirm('Are you sure you want to delete this trip?');">🗑️ Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="no-bookings">No transport bookings yet.</p>
+    {% endif %}
+
+    <!-- ACCOMMODATION BOOKINGS -->
+    <h2>🏨 Accommodation Bookings</h2>
+    {% if accommodation_bookings %}
+      <table class="bookings-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Destination</th>
+            <th>Check-In</th>
+            <th>Check-Out</th>
+            <th>Guests</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for acc in accommodation_bookings %}
+          <tr>
+            <td>{{ acc.acc_id }}</td>
+            <td>{{ acc.location }}</td>
+            <td>{{ acc.checkin_date }}</td>
+            <td>{{ acc.checkout_date }}</td>
+            <td>{{ acc.rooms }}</td>
+            <td>{{ acc.status }}</td>
+            <td>
+               <a href="{{ url_for('update_accommodation', booking_id=acc.acc_id) }}" class="edit-btn">✏️ Edit</a>
+               <form action="{{ url_for('delete_accommodation', booking_id=acc.acc_id) }}" method="GET" style="display:inline;">
+            <button type="submit" class="delete-btn" onclick="return confirm('Are you sure you want to delete this accommodation booking?');">🗑️ Delete</button>
+          </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="no-bookings">No accommodation bookings yet.</p>
+    {% endif %}
+
+    <div class="back-btn">
+      <a href="{{ url_for('home') }}">← Back to Home</a>
+    </div>
+  </div>
+</body>
+</html>

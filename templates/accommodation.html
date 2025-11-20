@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Accommodation Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='accommodation.css') }}">
+</head>
+<body>
+    <h1>Accommodation Details</h1>
+
+    <form method="POST">
+        <label>Location:</label>
+        <input type="text" name="location" required>
+
+        <label>Check-in Date:</label>
+        <input type="date" name="checkin" required>
+
+        <label>Check-out Date:</label>
+        <input type="date" name="checkout" required>
+
+        <label>No. of Rooms:</label>
+        <input type="number" name="rooms" min="1" required>
+
+        <button type="submit">Search & Save</button>
+    </form>
+</body>
+</html>

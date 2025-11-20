@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ state.name }} - {{ category }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='category_view.css') }}">
+</head>
+<body>
+    <header>
+        <h1>{{ state.name }} - {{ category }}</h1>
+    </header>
+
+    <div class="container">
+        {% if attractions %}
+            <div class="table-wrapper">
+                <table class="attractions-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Location</th>
+                            <th>How to Reach</th>
+                            <th>Weather</th>
+                            <th>Best Time</th>
+                            <th>Opening Hours</th>
+                            <th>Entry Fee</th>
+                            <th>Guide Info</th>
+                            <th>Registration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for a in attractions %}
+                        <tr>
+                            <td class="name-cell">{{ a.name }}</td>
+                            <td>{{ a.location_details }}</td>
+                            <td>{{ a.how_to_reach }}</td>
+                            <td>{{ a.weather_conditions }}</td>
+                            <td>{{ a.best_time_to_visit }}</td>
+                            <td>{{ a.opening_hours }}</td>
+                            <td class="fee-cell">{{ a.entry_fee }}</td>
+                            <td>{{ a.guide_information }}</td>
+                            <td>{{ a.registration_details }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="no-data">
+                <p>No attractions found in this category.</p>
+            </div>
+        {% endif %}
+
+        <div class="back-btn">
+            <a href="{{ url_for('state_details', state_id=state.state_id) }}">← Back to Categories</a>
+        </div>
+    </div>
+</body>
+</html>

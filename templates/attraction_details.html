@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ attraction['name'] }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>{{ attraction['name'] }}</h2>
+    <p>{{ attraction['description'] }}</p>
+
+    <h3>Details</h3>
+    <ul>
+      {% for d in details %}
+        <li>{{ d['info'] }}</li>
+      {% endfor %}
+    </ul>
+
+    <h3>Accommodations</h3>
+    <ul>
+      {% for a in accommodations %}
+        <li>{{ a['name'] }} - {{ a['price'] }}</li>
+      {% endfor %}
+    </ul>
+
+    <h3>Transport Options</h3>
+    <ul>
+      {% for t in transport %}
+        <li>{{ t['mode'] }} - {{ t['availability'] }}</li>
+      {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('home') }}">Back to Home</a>
+  </div>
+</body>
+</html>

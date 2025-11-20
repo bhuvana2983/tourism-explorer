@@ -1,0 +1,35 @@
+.accommodation-container {
+    padding: 40px;
+    background: #e8f5e9;
+    text-align: center;
+}
+
+table {
+    margin: 20px auto;
+    width: 90%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+th {
+    background-color: #388e3c;
+    color: white;
+}
+
+.delete-btn {
+    padding: 6px 12px;
+    background-color: #d32f2f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.delete-btn:hover {
+    background-color: #9a0007;
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Journey Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='plan_trip.css') }}">
+</head>
+<body>
+    <h1>Plan Your Trip</h1>
+
+    <form method="POST">
+        <label>Transport Type:</label>
+        <select name="transport_type" required>
+            <option value="Flight">Flight</option>
+            <option value="Train">Train</option>
+            <option value="Bus">Bus</option>
+            <option value="Cab">Cab</option>
+        </select>
+
+        <label>Origin:</label>
+        <input type="text" name="origin" required>
+
+        <label>Destination:</label>
+        <input type="text" name="destination" required>
+
+        <label>Departure Date:</label>
+        <input type="date" name="departure_date" required>
+
+        <label>Return Date:</label>
+        <input type="date" name="return_date">
+
+        <label>No. of Travellers:</label>
+        <input type="number" name="travellers" min="1" required>
+
+        <button type="submit">Search & Save</button>
+    </form>
+</body>
+</html>

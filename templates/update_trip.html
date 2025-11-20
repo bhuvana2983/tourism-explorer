@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Trip</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .update-container {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    h1 {
+      color: #333;
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    form {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      color: #555;
+      font-weight: 600;
+      margin-bottom: 8px;
+      margin-top: 20px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+      background: #f9f9f9;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #667eea;
+      background: white;
+    }
+
+    .save-btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 25px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .save-btn:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .back-btn {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back-btn a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .back-btn a:hover {
+      color: #5568d3;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .update-container {
+        padding: 25px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="update-container">
+    <h1>✏️ Update Your Trip</h1>
+
+    <form method="POST">
+      <label>Origin:</label>
+      <input type="text" name="origin" value="{{ booking.origin }}" required>
+
+      <label>Destination:</label>
+      <input type="text" name="destination" value="{{ booking.destination }}" required>
+
+      <label>Transport Type:</label>
+      <input type="text" name="transport_type" value="{{ booking.transport_type }}" required>
+
+      <label>Departure Date:</label>
+      <input type="date" name="departure_date" value="{{ booking.departure_date }}" required>
+
+      <label>Return Date:</label>
+      <input type="date" name="return_date" value="{{ booking.return_date }}" required>
+
+      <label>Travellers:</label>
+      <input type="number" name="travellers" value="{{ booking.travellers }}" required>
+
+      <button type="submit" class="save-btn">💾 Save Changes</button>
+    </form>
+
+    <div class="back-btn">
+      <a href="{{ url_for('my_bookings') }}">← Back to My Bookings</a>
+    </div>
+  </div>
+</body>
+</html>

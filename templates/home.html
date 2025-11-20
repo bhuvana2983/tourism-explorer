@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Journey Through India</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<script>
+    let currentIndex = 0;
+
+    function updateHighlight() {
+        const boxes = document.querySelectorAll('.attraction-box');
+        boxes.forEach((box, i) => {
+            box.classList.toggle('highlighted', i === currentIndex);
+        });
+    }
+
+    function nextBox() {
+        const boxes = document.querySelectorAll('.attraction-box');
+        currentIndex = (currentIndex + 1) % boxes.length;
+        updateHighlight();
+    }
+
+    function prevBox() {
+        const boxes = document.querySelectorAll('.attraction-box');
+        currentIndex = (currentIndex - 1 + boxes.length) % boxes.length;
+        updateHighlight();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        updateHighlight(); // highlight first box when page loads
+    });
+</script>
+
+</head>
+<body>
+    <!-- Background Video -->
+<video autoplay muted loop id="bg-video">
+    <source src="{{ url_for('static', filename='videos/Welcome to India ! [CINEMATIC TRAVEL FILM].mp4') }}" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+<!-- Main content -->
+<div class="content">
+    <!-- Header, navigation, carousel, etc. -->
+</div>
+
+<header>
+    <div class="left-header">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo">
+        <h2>Travel Explorer</h2>
+    </div>
+    <div class="center-header"><h1>Journey Through India</h1></div>
+    <div class="right-header">
+        <a href="{{ url_for('about') }}">Contact Us</a>
+       <a href="{{ url_for('profile') }}">View Profile</a>
+        <a href="#">Settings</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="{{ url_for('about') }}">About Us</a></li>
+        <li><a href="{{ url_for('states') }}">State Attractions</a></li>
+        <li><a href="{{ url_for('plan_trip') }}">Plan Your Trip</a></li>
+        <li><a href="{{ url_for('blogs') }}">Blogs</a></li>
+        <li><a href="{{ url_for('accommodation') }}">Accommodations</a></li>
+    
+        <li><a href="{{ url_for('my_bookings') }}">My Bookings</a></li>
+        
+         
+         
+    </ul>
+</nav>
+
+<div class="welcome-message"><p>Welcome, {{ user }}!</p></div>
+
+<section class="attractions-section">
+  <h2>Famous Attractions & Destinations</h2>
+  <div class="carousel">
+    <button class="arrow left-arrow" onclick="prevBox()">&#10094;</button>
+    <div class="boxes">
+  {% for attr in attractions %}
+  <div class="attraction-box">
+    <a href="{{ attr['link'] }}" target="_blank" style="text-decoration: none; color: inherit;">
+      <img src="{{ url_for('static', filename=attr['image']) }}" alt="{{ attr['name'] }}">
+      <h3>{{ attr['name'] }}</h3>
+      <p>{{ attr['description'] }}</p>
+    </a>
+  </div>
+{% endfor %}
+
+    </div>
+    <button class="arrow right-arrow" onclick="nextBox()">&#10095;</button>
+  </div>
+</section>
+<footer>
+    <p>&copy; 2025 Journey Through India. All rights reserved.</p>
+</footer>
+
+
+</body>
+</html>

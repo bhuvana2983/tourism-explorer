@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Attractions - Tourism Explorer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>All Attractions</h1>
+    </header>
+
+    <main class="attraction-cards">
+        {% for attraction in attractions %}
+        <div class="attraction-card">
+            <img src="{{ attraction.primary_image }}" alt="{{ attraction.name }}">
+            <div class="card-body">
+                <h3>{{ attraction.name }}</h3>
+                <p>{{ attraction.category }}</p>
+                <a href="{{ url_for('attraction_details', attraction_id=attraction.attraction_id) }}">
+                    <button class="primary-btn">View Details</button>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </main>
+
+    <footer>
+        &copy; 2025 Tourism Explorer
+    </footer>
+</body>
+</html>

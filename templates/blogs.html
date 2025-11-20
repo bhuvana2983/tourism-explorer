@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blogs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='blogs.css') }}">
+</head>
+<body>
+    <h1>Travel Tips & Blogs</h1>
+    <div class="blog-list">
+        {% for blog in blogs %}
+            <div class="blog-item">
+                <h2>{{ blog.title }}</h2>
+                <p>{{ blog.content[:200] }}...</p>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

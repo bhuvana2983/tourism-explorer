@@ -1,0 +1,75 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+/* Header */
+header {
+    background-color: #004d40;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+/* States Section */
+.states-section {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 30px;
+    gap: 20px;
+}
+
+.state-box {
+    background-color: white;
+    width: 200px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ccc;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.state-box img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+.state-box h3 {
+    margin: 10px 0;
+    color: #004d40;
+}
+
+.state-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00796b;
+    cursor: pointer;
+}
+.back-btn {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.back-btn a {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #004d40;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: transform 0.3s;
+}
+
+.back-btn a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00796b;
+    cursor: pointer;
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>States - Journey Through India</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='states.css') }}">
+</head>
+<body>
+<header>
+    <h1>State Attractions</h1>
+</header>
+<section class="states-section">
+    {% for state in states %}
+    <div class="state-box">
+        <a href="{{ url_for('state_details', state_id=state.state_id) }}">
+            <img src="{{ url_for('static', filename=state.image) }}" alt="{{ state.name }}">
+            <h3>{{ state.name }}</h3>
+        </a>
+    </div>
+    {% endfor %}
+</section>
+
+<div class="back-btn">
+    <a href="{{ url_for('home') }}">← Back to Home</a>
+</div>
+</body>
+</html>
